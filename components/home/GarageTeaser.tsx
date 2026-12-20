@@ -6,21 +6,38 @@ export const GarageTeaser = (): React.ReactElement => (
   <section className="surface-light overflow-hidden bg-keepers-warm section-band">
     <div className="section-pad grid gap-12 lg:grid-cols-12 lg:gap-8 lg:items-end">
       <div className="lg:col-span-4 lg:pb-8">
-        <p className="eyebrow">Garage</p>
-        <h2 className="mt-5 font-display text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[0.95] text-keepers-ink whitespace-pre-line">
+        <p className="eyebrow" data-reveal="rise">
+          Garage
+        </p>
+        <h2
+          className="mt-5 font-display text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[0.95] text-keepers-ink whitespace-pre-line"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "80ms" }}
+        >
           {homeCopy.garage.headline}
         </h2>
-        <p className="mt-8 max-w-sm text-lg leading-relaxed text-keepers-ink-soft">
+        <p
+          className="mt-8 max-w-sm text-lg leading-relaxed text-keepers-ink-soft"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "160ms" }}
+        >
           {homeCopy.garage.body}
         </p>
-        <div className="mt-10">
+        <div
+          className="mt-10"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "240ms" }}
+        >
           <Button href="/garage" variant="secondary" tone="light">
             Enter the garage
           </Button>
         </div>
       </div>
 
-      <div className="relative min-h-[420px] lg:col-span-8 lg:min-h-[620px]">
+      <div
+        className="relative min-h-[420px] lg:col-span-8 lg:min-h-[620px]"
+        data-reveal="media"
+      >
         <Image
           src="/media/vehicles/primary.jpg"
           alt="Off-road vehicle build detail"

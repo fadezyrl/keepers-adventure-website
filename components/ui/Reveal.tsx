@@ -1,56 +1,110 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
+"use client";
 
-type RevealVariant = "rise" | "fade" | "clip" | "line";
-type RevealMode = "scroll" | "load";
+import { usePathname } from "next/navigation";
+import {
+  useEffect,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+} from "react";
 
-interface RevealProps {
+type RevealVariant = "rise" | "fade" | "media";
+
+type RevealProps = {
   children?: ReactNode;
   as?: ElementType;
   variant?: RevealVariant;
-  mode?: RevealMode;
-  step?: number;
+  delay?: number;
   className?: string;
-}
-
-const SCROLL_CLASSES: Record<RevealVariant, string> = {
-  rise: "reveal",
-  fade: "reveal-fade",
-  clip: "reveal-clip",
-  line: "reveal-line",
 };
 
-const LOAD_CLASSES: Record<RevealVariant, string> = {
-  rise: "motion-rise",
-  fade: "motion-fade",
-  clip: "motion-clip",
-  line: "motion-grow",
+const REVEAL_SELECTOR = "[data-reveal]";
+
+const markVisible = (node: Element): void => {
+  node.classList.add("is-visible");
 };
 
-// Pure CSS motion: scroll-driven (view timeline) or on-load with a stagger step.
-// Both are disabled by the prefers-reduced-motion rules in globals.css.
-const Reveal = ({
+export const RevealObserver = (): null => {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    root.classList.add("reveal-ready");
+
+    const nodes = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
+
+    if (reduceMotion) {
+      nodes.forEach(markVisible);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          markVisible(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    const observeNode = (node: Element): void => {
+      if (node.classList.contains("is-visible")) return;
+      observer.observe(node);
+    };
+
+    nodes.forEach(observeNode);
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((added) => {
+          if (!(added instanceof HTMLElement)) return;
+          if (added.matches(REVEAL_SELECTOR)) observeNode(added);
+          added.querySelectorAll(REVEAL_SELECTOR).forEach(observeNode);
+        });
+      });
+    });
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, [pathname]);
+
+  return null;
+};
+
+export const Reveal = ({
   children,
   as: Tag = "div",
   variant = "rise",
-  mode = "scroll",
-  step = 0,
+  delay = 0,
   className = "",
-}: RevealProps): React.JSX.Element => {
-  const style =
-    mode === "load"
-      ? ({ "--delay": step * 130 } as CSSProperties)
-      : ({
-          "--r0": `${step * 7}%`,
-          "--r1": `${55 + step * 7}%`,
-        } as CSSProperties);
-  const motionClass =
-    mode === "load" ? LOAD_CLASSES[variant] : SCROLL_CLASSES[variant];
+}: RevealProps): React.ReactElement => {
+  const style = {
+    "--reveal-delay": `${delay}ms`,
+  } as CSSProperties;
 
   return (
-    <Tag className={`${motionClass} ${className}`} style={style}>
+    <Tag
+      className={className}
+      data-reveal={variant}
+      style={style}
+    >
       {children}
     </Tag>
   );
 };
-
-export default Reveal;

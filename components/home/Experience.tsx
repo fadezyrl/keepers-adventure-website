@@ -12,7 +12,11 @@ export const Experience = (): React.ReactElement => (
             title={homeCopy.experience.headline}
           />
         </div>
-        <p className="max-w-md text-keepers-ink-soft leading-relaxed lg:col-span-5 lg:pb-2">
+        <p
+          className="max-w-md text-keepers-ink-soft leading-relaxed lg:col-span-5 lg:pb-2"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           Capabilities available to approved members inside the Keepers App —
           described only where the product is already implemented.
         </p>
@@ -22,6 +26,8 @@ export const Experience = (): React.ReactElement => (
         {homeCopy.experience.items.map((item, index) => (
           <li
             key={item.title}
+            data-reveal="rise"
+            style={{ ["--reveal-delay" as string]: `${Math.min(index, 4) * 70}ms` }}
             className="grid gap-3 border-b border-[var(--keepers-line-warm)] py-9 md:grid-cols-[6.5rem_minmax(0,0.9fr)_minmax(0,1.3fr)] md:items-baseline md:gap-12 md:py-11"
           >
             <span className="font-display text-3xl text-keepers-orange md:text-4xl">

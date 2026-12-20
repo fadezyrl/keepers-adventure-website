@@ -4,7 +4,10 @@ import { CONTACTS, NAV_FOOTER, SITE_CLOSING, SITE_TAGLINE } from "@/lib/site";
 
 export const SiteFooter = (): React.ReactElement => (
   <footer className="border-t border-[var(--keepers-line)] bg-[#0a0a0a]">
-    <div className="section-pad grid gap-14 py-16 md:grid-cols-[1.35fr_1fr_1fr] md:gap-12 md:py-20">
+    <div
+      className="section-pad grid gap-14 py-16 md:grid-cols-[1.35fr_1fr_1fr] md:gap-12 md:py-20"
+      data-reveal="rise"
+    >
       <div>
         <BrandLogo variant="complete" tone="dark" height={48} />
         <p className="mt-7 max-w-sm font-display text-2xl leading-snug text-keepers-ivory md:text-[1.85rem]">

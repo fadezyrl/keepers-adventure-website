@@ -23,11 +23,18 @@ export default async function AcademyPage(): Promise<React.ReactElement> {
             eyebrow="Keepers Academy"
             title={homeCopy.academy.headline}
           />
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-keepers-greige">
+          <p
+            className="mt-8 max-w-xl text-lg leading-relaxed text-keepers-greige"
+            data-reveal="rise"
+            style={{ ["--reveal-delay" as string]: "120ms" }}
+          >
             {homeCopy.academy.body}
           </p>
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden">
+        <div
+          className="relative aspect-[16/10] overflow-hidden"
+          data-reveal="media"
+        >
           <Image
             src="/media/events/workshop.jpg"
             alt="Training-focused Keepers atmosphere"

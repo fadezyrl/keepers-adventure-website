@@ -48,7 +48,11 @@ export default async function AdventuresPage({
           eyebrow="Discover"
           title="YOUR NEXT ADVENTURE AWAITS."
         />
-        <p className="mt-6 max-w-2xl text-keepers-greige">
+        <p
+          className="mt-6 max-w-2xl text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           Published adventures from the Keepers platform. Registration is
           completed by approved members in the Keepers App.
         </p>
@@ -73,6 +77,8 @@ export default async function AdventuresPage({
             {items.map((trip, index) => (
               <article
                 key={trip.id}
+                data-reveal="rise"
+                style={{ ["--reveal-delay" as string]: `${(index % 4) * 80}ms` }}
                 className="group grid overflow-hidden border border-[var(--keepers-line)] bg-keepers-charcoal md:grid-cols-[0.9fr_1.1fr]"
               >
                 <div className="relative min-h-[220px]">

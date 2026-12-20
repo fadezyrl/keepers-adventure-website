@@ -44,6 +44,7 @@ export const UpcomingAdventures = ({
         />
         <Link
           href="/adventures"
+          data-reveal="fade"
           className="shrink-0 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-keepers-orange transition-colors hover:text-keepers-orange-soft"
         >
           View all
@@ -69,6 +70,8 @@ export const UpcomingAdventures = ({
           {adventures.map((trip, index) => (
             <article
               key={trip.id}
+              data-reveal="rise"
+              style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
               className={`group relative overflow-hidden bg-keepers-charcoal ${
                 index % 2 === 0 ? "min-h-[460px]" : "min-h-[400px] md:mt-10"
               }`}

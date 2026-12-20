@@ -13,6 +13,7 @@ export const EmptyState = ({
 
   return (
     <div
+      data-reveal="rise"
       className={`px-6 py-10 md:px-10 ${
         isLight
           ? "border border-[var(--keepers-line-warm)] bg-keepers-warm-deep/50"

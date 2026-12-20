@@ -15,14 +15,18 @@ export default function ContactPage(): React.ReactElement {
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-12">
         <SectionHeading eyebrow="Contact" title="GET IN TOUCH." />
-        <p className="mt-6 max-w-2xl text-keepers-greige">
+        <p
+          className="mt-6 max-w-2xl text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           Membership questions, adventure enquiries, partnerships, and app
           support. We respond within 1–2 business days.
         </p>
       </div>
 
       <div className="section-pad grid gap-14 pb-24 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
+        <div data-reveal="rise">
           <h2 className="font-display text-3xl text-keepers-ivory">
             Send a message
           </h2>
@@ -31,7 +35,12 @@ export default function ContactPage(): React.ReactElement {
           </div>
         </div>
 
-        <aside id="membership" className="h-fit border border-[var(--keepers-line)] bg-keepers-charcoal p-8">
+        <aside
+          id="membership"
+          className="h-fit border border-[var(--keepers-line)] bg-keepers-charcoal p-8"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           <p className="eyebrow">Become a Keeper</p>
           <h2 className="mt-4 font-display text-3xl text-keepers-ivory">
             Membership is approved through the Keepers App.

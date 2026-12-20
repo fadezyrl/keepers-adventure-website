@@ -5,7 +5,10 @@ import { homeCopy } from "@/data/site-copy";
 export const Community = (): React.ReactElement => (
   <section className="relative overflow-hidden bg-keepers-charcoal">
     <div className="grid lg:grid-cols-12">
-      <div className="relative min-h-[58vh] lg:col-span-7 lg:min-h-[88vh]">
+      <div
+        className="relative min-h-[58vh] lg:col-span-7 lg:min-h-[88vh]"
+        data-reveal="media"
+      >
         <Image
           src="/media/gallery/04-liwa.jpg"
           alt="Desert expedition atmosphere"
@@ -17,14 +20,28 @@ export const Community = (): React.ReactElement => (
       </div>
 
       <div className="section-pad relative z-10 flex flex-col justify-center py-16 lg:col-span-5 lg:py-24">
-        <p className="eyebrow text-keepers-sand">Community</p>
-        <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.95] text-keepers-ivory whitespace-pre-line">
+        <p className="eyebrow text-keepers-sand" data-reveal="rise">
+          Community
+        </p>
+        <h2
+          className="mt-5 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.95] text-keepers-ivory whitespace-pre-line"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "80ms" }}
+        >
           {homeCopy.community.headline}
         </h2>
-        <p className="mt-8 max-w-md text-lg leading-relaxed text-keepers-greige">
+        <p
+          className="mt-8 max-w-md text-lg leading-relaxed text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "160ms" }}
+        >
           {homeCopy.community.body}
         </p>
-        <div className="mt-10">
+        <div
+          className="mt-10"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "240ms" }}
+        >
           <Button href="/community" variant="secondary">
             Enter the community
           </Button>
@@ -33,7 +50,10 @@ export const Community = (): React.ReactElement => (
     </div>
 
     <div className="section-pad grid gap-4 pb-16 pt-2 sm:grid-cols-12 sm:gap-5 md:pb-20">
-      <figure className="relative aspect-[16/10] overflow-hidden sm:col-span-7">
+      <figure
+        className="relative aspect-[16/10] overflow-hidden sm:col-span-7"
+        data-reveal="media"
+      >
         <Image
           src="/media/gallery/05-night.jpg"
           alt="Night convoy under desert sky"
@@ -42,7 +62,11 @@ export const Community = (): React.ReactElement => (
           sizes="(max-width: 640px) 100vw, 58vw"
         />
       </figure>
-      <figure className="relative aspect-[4/5] overflow-hidden sm:col-span-5 sm:mt-12">
+      <figure
+        className="relative aspect-[4/5] overflow-hidden sm:col-span-5 sm:mt-12"
+        data-reveal="media"
+        style={{ ["--reveal-delay" as string]: "120ms" }}
+      >
         <Image
           src="/media/gallery/06-jebel.jpg"
           alt="Mountain trail convoy"

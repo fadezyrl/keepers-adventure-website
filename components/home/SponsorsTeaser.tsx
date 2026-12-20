@@ -14,7 +14,7 @@ export const SponsorsTeaser = ({
   <section className="border-y border-[var(--keepers-line)] bg-keepers-charcoal py-20 md:py-24">
     <div className="section-pad">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div data-reveal="rise">
           <p className="eyebrow">Sponsors & Partners</p>
           <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-[0.95] text-keepers-ivory">
             {homeCopy.sponsors.headline}
@@ -22,6 +22,7 @@ export const SponsorsTeaser = ({
         </div>
         <Link
           href="/sponsors"
+          data-reveal="fade"
           className="text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-keepers-orange"
         >
           All partners

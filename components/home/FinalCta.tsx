@@ -10,14 +10,28 @@ export const FinalCta = (): React.ReactElement => (
     />
 
     <div className="section-pad relative z-10 max-w-5xl">
-      <p className="eyebrow">Start here</p>
-      <h2 className="mt-6 font-display text-[clamp(3rem,8vw,6rem)] leading-[0.9] tracking-[-0.03em] text-keepers-ink">
+      <p className="eyebrow" data-reveal="rise">
+        Start here
+      </p>
+      <h2
+        className="mt-6 font-display text-[clamp(3rem,8vw,6rem)] leading-[0.9] tracking-[-0.03em] text-keepers-ink"
+        data-reveal="rise"
+        style={{ ["--reveal-delay" as string]: "80ms" }}
+      >
         {homeCopy.final.headline}
       </h2>
-      <p className="mt-8 max-w-xl text-lg leading-relaxed text-keepers-ink-soft">
+      <p
+        className="mt-8 max-w-xl text-lg leading-relaxed text-keepers-ink-soft"
+        data-reveal="rise"
+        style={{ ["--reveal-delay" as string]: "160ms" }}
+      >
         {homeCopy.final.body}
       </p>
-      <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+      <div
+        className="mt-12 flex flex-col gap-3 sm:flex-row"
+        data-reveal="rise"
+        style={{ ["--reveal-delay" as string]: "240ms" }}
+      >
         <Button href={CTA.becomeKeeper.href} tone="light">
           {CTA.becomeKeeper.label}
         </Button>

@@ -18,14 +18,18 @@ export default function CommunityPage(): React.ReactElement {
           eyebrow="Community"
           title={"MORE THAN A CONVOY.\nA COMMUNITY."}
         />
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige">
+        <p
+          className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           Keepers is built on belonging, shared experience, and disciplined
           adventure. Rangers and Pre-Rangers organize and guide. Members
           participate, learn, and look after one another on and off the trail.
         </p>
       </div>
 
-      <div className="relative min-h-[50vh] overflow-hidden">
+      <div className="relative min-h-[50vh] overflow-hidden" data-reveal="media">
         <Image
           src="/media/gallery/01-home.jpg"
           alt="Keepers community atmosphere"
@@ -56,8 +60,13 @@ export default function CommunityPage(): React.ReactElement {
             title: "Members",
             text: "The collective — registering for drives, building capability, and contributing to community culture.",
           },
-        ].map((item) => (
-          <div key={item.title} className="border-t border-keepers-orange pt-6">
+        ].map((item, index) => (
+          <div
+            key={item.title}
+            className="border-t border-keepers-orange pt-6"
+            data-reveal="rise"
+            style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
+          >
             <h2 className="font-display text-3xl text-keepers-ivory">
               {item.title}
             </h2>
@@ -69,7 +78,10 @@ export default function CommunityPage(): React.ReactElement {
       </div>
 
       <div className="section-pad pb-24">
-        <div className="grid gap-8 overflow-hidden border border-[var(--keepers-line)] lg:grid-cols-2">
+        <div
+          className="grid gap-8 overflow-hidden border border-[var(--keepers-line)] lg:grid-cols-2"
+          data-reveal="rise"
+        >
           <div className="relative min-h-[280px]">
             <Image
               src="/media/gallery/07-fossil.jpg"

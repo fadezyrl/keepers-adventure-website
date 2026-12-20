@@ -22,7 +22,11 @@ export default async function SponsorsPage(): Promise<React.ReactElement> {
           eyebrow="Partners"
           title={homeCopy.sponsors.headline}
         />
-        <p className="mt-6 max-w-2xl text-keepers-greige">
+        <p
+          className="mt-6 max-w-2xl text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           Official approved partners only. Partnerships are managed through the
           Keepers Admin Portal — this page never invents brands or claims.
         </p>

@@ -16,12 +16,16 @@ export default function GaragePage(): React.ReactElement {
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-12">
         <SectionHeading eyebrow="Garage" title={homeCopy.garage.headline} />
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige">
+        <p
+          className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           {homeCopy.garage.body}
         </p>
       </div>
 
-      <div className="relative min-h-[60vh] overflow-hidden">
+      <div className="relative min-h-[60vh] overflow-hidden" data-reveal="media">
         <Image
           src="/media/vehicles/primary.jpg"
           alt="Keepers vehicle culture"

@@ -18,7 +18,7 @@ export const SectionHeading = ({
     tone === "light" ? "text-keepers-ink" : "text-keepers-ivory";
 
   return (
-    <div className={`max-w-4xl ${alignCls} ${className}`}>
+    <div className={`max-w-4xl ${alignCls} ${className}`} data-reveal="rise">
       {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
       <h2
         className={`font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[0.95] whitespace-pre-line ${titleColor}`}

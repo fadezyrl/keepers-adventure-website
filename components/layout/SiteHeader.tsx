@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import {
   CONTACTS,
@@ -19,17 +19,51 @@ const MOBILE_LINKS = [
   ),
 ];
 
+const SCROLL_TOP_THRESHOLD = 24;
+const SCROLL_DELTA = 8;
+
 export const SiteHeader = (): React.ReactElement => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [routePath, setRoutePath] = useState(pathname);
+  const lastScrollY = useRef(0);
+
+  if (routePath !== pathname) {
+    setRoutePath(pathname);
+    setOpen(false);
+    setHidden(false);
+  }
 
   useEffect(() => {
-    const onScroll = (): void => setScrolled(window.scrollY > 24);
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = (): void => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+
+      setScrolled(currentY > SCROLL_TOP_THRESHOLD);
+
+      if (open || currentY <= SCROLL_TOP_THRESHOLD) {
+        setHidden(false);
+      } else if (delta > SCROLL_DELTA) {
+        setHidden(true);
+      } else if (delta < -SCROLL_DELTA) {
+        setHidden(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [open]);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -53,11 +87,14 @@ export const SiteHeader = (): React.ReactElement => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        className={`site-header fixed inset-x-0 top-0 z-50 ${
+          hidden && !open ? "is-hidden" : ""
+        } ${
           headerSolid
             ? "border-b border-[var(--keepers-line)] bg-keepers-black"
             : "bg-transparent"
         }`}
+        onFocusCapture={() => setHidden(false)}
       >
         <div className="section-pad flex h-[4.25rem] items-center justify-between gap-4 md:h-[4.75rem]">
           <Link

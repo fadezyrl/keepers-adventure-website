@@ -20,7 +20,10 @@ export const AcademyTeaser = ({
 
     <div className="section-pad grid gap-14 lg:grid-cols-12 lg:items-start">
       <div className="relative order-2 lg:order-1 lg:col-span-6">
-        <div className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
+        <div
+          className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]"
+          data-reveal="media"
+        >
           <Image
             src="/media/events/workshop.jpg"
             alt="Keepers Academy training atmosphere"
@@ -42,7 +45,11 @@ export const AcademyTeaser = ({
           eyebrow="Keepers Academy"
           title={homeCopy.academy.headline}
         />
-        <p className="mt-8 text-lg leading-relaxed text-keepers-greige">
+        <p
+          className="mt-8 text-lg leading-relaxed text-keepers-greige"
+          data-reveal="rise"
+          style={{ ["--reveal-delay" as string]: "120ms" }}
+        >
           {homeCopy.academy.body}
         </p>
 
