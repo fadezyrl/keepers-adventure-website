@@ -11,19 +11,37 @@ import {
   NAV_PRIMARY,
   SITE_TAGLINE,
 } from "@/lib/site";
+import type { WebsiteNavItem } from "@/lib/types";
 
-const MOBILE_LINKS = [
-  ...NAV_PRIMARY,
-  ...NAV_FOOTER.filter(
-    (item) => !NAV_PRIMARY.some((primary) => primary.href === item.href),
-  ),
-];
+type SiteHeaderProps = {
+  primaryNav?: WebsiteNavItem[];
+  footerNav?: WebsiteNavItem[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  tagline?: string;
+  instagramUrl?: string;
+  instagramHandle?: string;
+};
 
 const SCROLL_TOP_THRESHOLD = 24;
 const SCROLL_DELTA = 8;
 
-export const SiteHeader = (): React.ReactElement => {
+export const SiteHeader = ({
+  primaryNav = [...NAV_PRIMARY],
+  footerNav = [...NAV_FOOTER],
+  ctaLabel = CTA.becomeKeeper.label,
+  ctaHref = CTA.becomeKeeper.href,
+  tagline = SITE_TAGLINE,
+  instagramUrl = CONTACTS.instagramUrl,
+  instagramHandle = CONTACTS.instagramHandle,
+}: SiteHeaderProps): React.ReactElement => {
   const pathname = usePathname();
+  const mobileLinks = [
+    ...primaryNav,
+    ...footerNav.filter(
+      (item) => !primaryNav.some((primary) => primary.href === item.href),
+    ),
+  ];
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -107,7 +125,7 @@ export const SiteHeader = (): React.ReactElement => {
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-            {NAV_PRIMARY.map((item) => {
+            {primaryNav.map((item) => {
               const active =
                 item.href === "/"
                   ? pathname === "/"
@@ -130,10 +148,10 @@ export const SiteHeader = (): React.ReactElement => {
 
           <div className="hidden lg:block">
             <Link
-              href={CTA.becomeKeeper.href}
+              href={ctaHref}
               className="inline-flex items-center bg-keepers-orange px-5 py-2.5 text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-keepers-black transition-colors hover:bg-keepers-orange-soft"
             >
-              {CTA.becomeKeeper.label}
+              {ctaLabel}
             </Link>
           </div>
 
@@ -187,7 +205,7 @@ export const SiteHeader = (): React.ReactElement => {
           </p>
 
           <ul className="mt-6">
-            {MOBILE_LINKS.map((item, index) => {
+            {mobileLinks.map((item, index) => {
               const active =
                 item.href === "/"
                   ? pathname === "/"
@@ -221,25 +239,25 @@ export const SiteHeader = (): React.ReactElement => {
 
           <div
             className="mobile-nav-item mt-auto pt-8"
-            style={{ ["--i" as string]: MOBILE_LINKS.length + 2 }}
+            style={{ ["--i" as string]: mobileLinks.length + 2 }}
           >
             <Link
-              href={CTA.becomeKeeper.href}
+              href={ctaHref}
               onClick={closeMenu}
               className="flex w-full items-center justify-center bg-keepers-orange px-6 py-4 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-keepers-black"
             >
-              {CTA.becomeKeeper.label}
+              {ctaLabel}
             </Link>
             <p className="mt-6 font-display text-xl leading-snug text-keepers-warm">
-              {SITE_TAGLINE}
+              {tagline}
             </p>
             <a
-              href={CONTACTS.instagramUrl}
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-keepers-stone"
             >
-              Instagram {CONTACTS.instagramHandle}
+              Instagram {instagramHandle}
             </a>
           </div>
         </nav>

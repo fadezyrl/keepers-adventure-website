@@ -21,13 +21,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority,
   }));
 
-  const { data } = await getPublicAdventures({ limit: 50 });
-  const adventureEntries: MetadataRoute.Sitemap = (data?.items ?? []).map(
-    (adventure) => ({
+  const [publishedRes, pastRes] = await Promise.all([
+    getPublicAdventures({ limit: 50 }),
+    getPublicAdventures({ limit: 50, scope: "past" }),
+  ]);
+  const adventures = [
+    ...(publishedRes.data?.items ?? []),
+    ...(pastRes.data?.items ?? []),
+  ];
+  const seen = new Set<string>();
+  const adventureEntries: MetadataRoute.Sitemap = adventures
+    .filter((adventure) => {
+      if (seen.has(adventure.id)) return false;
+      seen.add(adventure.id);
+      return true;
+    })
+    .map((adventure) => ({
       url: `${SITE_URL}/adventures/${adventure.id}`,
       priority: 0.7,
-    }),
-  );
+    }));
 
   return [...staticEntries, ...adventureEntries];
 }

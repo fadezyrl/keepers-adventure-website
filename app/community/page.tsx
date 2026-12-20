@@ -1,47 +1,54 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CTA } from "@/lib/site";
+import MediaImage from "@/components/ui/MediaImage";
+import { PublicGalleryStrip } from "@/components/gallery/PublicGalleryStrip";
+import { buildMetadata } from "@/lib/site";
+import { getPublicGallery } from "@/lib/api";
+import { getWebsiteContent } from "@/lib/website-content";
 
-export const metadata: Metadata = {
-  title: "Community",
-  description:
-    "The Keepers community — Rangers, Pre-Rangers, and members united by responsible adventure.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWebsiteContent();
+  return buildMetadata({
+    title: seo.pages.community?.title || "Community",
+    description:
+      seo.pages.community?.description ||
+      "The Keepers community — Rangers, Pre-Rangers, and members united by responsible adventure.",
+    path: "/community",
+    image: seo.ogImageUrl,
+  });
+}
 
-export default function CommunityPage(): React.ReactElement {
+export default async function CommunityPage(): Promise<React.ReactElement> {
+  const [{ community, navigation }, galleryRes] = await Promise.all([
+    getWebsiteContent(),
+    getPublicGallery(12),
+  ]);
+  const gallery = galleryRes.data?.items || [];
+
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-16">
-        <SectionHeading
-          eyebrow="Community"
-          title={"MORE THAN A CONVOY.\nA COMMUNITY."}
-        />
+        <SectionHeading eyebrow="Community" title={community.headline} />
         <p
           className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige"
           data-reveal="rise"
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
-          Keepers is built on belonging, shared experience, and disciplined
-          adventure. Rangers and Pre-Rangers organize and guide. Members
-          participate, learn, and look after one another on and off the trail.
+          {community.pageIntro}
         </p>
       </div>
 
       <div className="relative min-h-[50vh] overflow-hidden" data-reveal="media">
-        <Image
-          src="/media/gallery/01-home.jpg"
-          alt="Keepers community atmosphere"
-          fill
-          className="object-cover"
+        <MediaImage
+          src={community.imageUrl}
+          alt={community.imageAlt}
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-keepers-black/55" />
         <div className="section-pad relative z-10 flex min-h-[50vh] items-end pb-12">
           <p className="max-w-xl font-display text-3xl text-keepers-ivory md:text-5xl">
-            Private member posts and personal contact details stay in the app —
-            never on the public web.
+            {community.privacyNote}
           </p>
         </div>
       </div>
@@ -77,17 +84,28 @@ export default function CommunityPage(): React.ReactElement {
         ))}
       </div>
 
+      <div className="section-pad pb-16">
+        <h2 className="font-display text-4xl text-keepers-ivory">Gallery</h2>
+        <div className="mt-8">
+          {galleryRes.error ? (
+            <p className="text-keepers-greige">
+              Gallery photos are temporarily unavailable.
+            </p>
+          ) : (
+            <PublicGalleryStrip items={gallery} />
+          )}
+        </div>
+      </div>
+
       <div className="section-pad pb-24">
         <div
           className="grid gap-8 overflow-hidden border border-[var(--keepers-line)] lg:grid-cols-2"
           data-reveal="rise"
         >
           <div className="relative min-h-[280px]">
-            <Image
+            <MediaImage
               src="/media/gallery/07-fossil.jpg"
               alt="Shared expedition landscape"
-              fill
-              className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
@@ -101,7 +119,7 @@ export default function CommunityPage(): React.ReactElement {
               introduces the culture — membership unlocks participation.
             </p>
             <div className="mt-8">
-              <Button href={CTA.becomeKeeper.href}>Become a Keeper</Button>
+              <Button href={navigation.ctaHref}>{navigation.ctaLabel}</Button>
             </div>
           </div>
         </div>

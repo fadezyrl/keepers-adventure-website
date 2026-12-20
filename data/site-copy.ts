@@ -14,9 +14,55 @@ export const homeCopy = {
     ],
   },
   adventures: {
-    headline: "YOUR NEXT ADVENTURE AWAITS.",
+    headline: "Upcoming Adventures",
+    support:
+      "Published drives from the Keepers platform. New trips appear here automatically when they go live.",
     empty:
-      "No published adventures are listed yet. When drives go live in the Keepers platform, they will appear here.",
+      "No upcoming adventures are published yet. When a trip is published in the Keepers platform, it will appear here.",
+    errorTitle: "Upcoming adventures temporarily unavailable",
+    errorMessage:
+      "We could not reach the Keepers API. Published adventures will appear here when the connection is restored.",
+    viewAll: "View all upcoming",
+    viewAdventure: "View Adventure",
+    joinAdventure: "Join Adventure",
+  },
+  pastAdventures: {
+    headline: "Past Adventures",
+    support:
+      "Completed and earlier published drives, shown so visitors can understand the Keepers experience, community, and terrain.",
+    placeholderNotice:
+      "These cards are temporary visual layouts. They are not official Keepers trip history. Replace them when completed-trip photography and details are supplied.",
+    empty:
+      "Completed adventures will appear here once trips are marked complete in the Keepers platform.",
+    errorTitle: "Past adventures temporarily unavailable",
+    errorMessage:
+      "We could not load the adventure archive from the Keepers API.",
+    viewAdventure: "View Adventure",
+  },
+  join: {
+    eyebrow: "Join Adventure",
+    title: "Continue in the Keepers App",
+    body: "Registration, membership, and trip updates live in the Keepers Adventures app. This page keeps the selected adventure ID so you can open the correct trip.",
+    openApp: "Open in Keepers App",
+    appStore: "Download on the App Store",
+    playStore: "Get it on Google Play",
+    desktopBody:
+      "Open the Keepers App on your phone, or download it from the store for your device. After you sign in or create an account, you can return to this adventure.",
+    mobileOpening: "Opening the Keepers App…",
+    mobileFallback:
+      "If the app did not open, install it from your store, then return to this page and tap Open in Keepers App.",
+    deferredUnavailable:
+      "After installing the app, return to this page. The selected adventure stays linked here. Automatic restore of this trip after a fresh install is not available yet.",
+    authNote:
+      "If you need to sign in or sign up, the app will ask you first. After authentication, open this adventure again from the app or from this page.",
+    tripIdLabel: "Adventure ID",
+    pastTitle: "This adventure is no longer open to join",
+    pastBody:
+      "Joining is available for published upcoming trips. You can still view this adventure.",
+    missingTitle: "Adventure unavailable",
+    missingBody: "This adventure could not be found, or it is not published.",
+    backToAdventures: "Back to adventures",
+    viewAdventure: "View Adventure",
   },
   community: {
     headline: "MORE THAN A CONVOY. A COMMUNITY.",

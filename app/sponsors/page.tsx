@@ -4,12 +4,21 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { homeCopy } from "@/data/site-copy";
 import { getPublicSponsors } from "@/lib/api";
+import { buildMetadata } from "@/lib/site";
+import { getWebsiteContent } from "@/lib/website-content";
 
-export const metadata: Metadata = {
-  title: "Sponsors & Partners",
-  description:
-    "Official Keepers Adventures partners who support responsible exploration.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWebsiteContent();
+  return buildMetadata({
+    title: seo.pages.sponsors?.title || "Sponsors & Partners",
+    description:
+      seo.pages.sponsors?.description ||
+      "Official Keepers Adventures partners who support responsible exploration.",
+    path: "/sponsors",
+    image: seo.ogImageUrl,
+    siteName: seo.siteName,
+  });
+}
 
 export default async function SponsorsPage(): Promise<React.ReactElement> {
   const { data, error } = await getPublicSponsors();

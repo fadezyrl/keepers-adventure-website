@@ -54,15 +54,17 @@ export const buildMetadata = ({
   description = SITE_DESCRIPTION,
   path = "/",
   image = "/media/heroes/home.jpg",
+  siteName = SITE_NAME,
 }: {
   title?: string;
   description?: string;
   path?: string;
   image?: string;
+  siteName?: string;
 } = {}): Metadata => {
   const pageTitle = title
-    ? `${title} — ${SITE_NAME}`
-    : `${SITE_NAME} — Not Just Off-Road. A Way of Life.`;
+    ? `${title} — ${siteName}`
+    : `${siteName} — Not Just Off-Road. A Way of Life.`;
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
 
   return {
@@ -73,7 +75,7 @@ export const buildMetadata = ({
       type: "website",
       locale: "en_AE",
       url,
-      siteName: SITE_NAME,
+      siteName,
       title: pageTitle,
       description,
       images: [{ url: image }],

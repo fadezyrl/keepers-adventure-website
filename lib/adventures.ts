@@ -72,6 +72,41 @@ export const getAdventureLocation = (
   adventure: PublicAdventure,
 ): string | null => adventure.locationLabel ?? adventure.destination ?? null;
 
+const TRIP_TIME_ZONE = "Asia/Dubai";
+
+export const getClubToday = (): string =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: TRIP_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+export const isUpcomingAdventure = (adventure: PublicAdventure): boolean => {
+  if (adventure.status && adventure.status !== "published") return false;
+  if (!adventure.date) return true;
+  return adventure.date >= getClubToday();
+};
+
+export const isPastAdventure = (adventure: PublicAdventure): boolean => {
+  if (adventure.status === "completed") return true;
+  if (adventure.status && adventure.status !== "published") return false;
+  if (!adventure.date) return false;
+  return adventure.date < getClubToday();
+};
+
+export const isJoinableAdventure = (adventure: PublicAdventure): boolean =>
+  adventure.status === "published" && isUpcomingAdventure(adventure);
+
+export const getAdventureCoverSrc = (
+  adventure: PublicAdventure,
+  index = 0,
+): string => {
+  if (adventure.coverImage) return adventure.coverImage;
+  if (adventure.gallery?.[0]?.url) return adventure.gallery[0].url;
+  return getFallbackCover(adventure.id || String(index)).src;
+};
+
 export const AVAILABILITY_LABELS = {
   open: "Registration open in the app",
   full: "Fully booked",

@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { homeCopy } from "@/data/site-copy";
+import { formatTime, isJoinableAdventure } from "@/lib/adventures";
 import { getPublicAdventure } from "@/lib/api";
 import { CTA } from "@/lib/site";
 
@@ -81,7 +83,7 @@ export default async function AdventureDetailPage({
         <div className="section-pad relative z-10 flex min-h-[70svh] flex-col justify-end pb-14 pt-32">
           <p className="eyebrow text-keepers-sand">
             {formatDate(trip.date)}
-            {trip.time ? ` · ${trip.time}` : ""}
+            {formatTime(trip.time) ? ` · ${formatTime(trip.time)}` : ""}
             {trip.difficulty ? ` · ${trip.difficulty}` : ""}
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.95] text-keepers-ivory">
@@ -152,13 +154,17 @@ export default async function AdventureDetailPage({
         </div>
 
         <aside className="h-fit border border-[var(--keepers-line)] bg-keepers-charcoal p-6 md:p-8 lg:sticky lg:top-28">
-          <p className="eyebrow">Registration</p>
+          <p className="eyebrow">
+            {isJoinableAdventure(trip) ? "Registration" : "Archive"}
+          </p>
           <p className="mt-3 font-display text-3xl text-keepers-ivory">
-            {trip.registrationAvailability === "open"
-              ? "Spaces available"
-              : trip.registrationAvailability === "full"
-                ? "Currently full"
-                : "Not open"}
+            {!isJoinableAdventure(trip)
+              ? "This adventure has already taken place"
+              : trip.registrationAvailability === "open"
+                ? "Spaces available"
+                : trip.registrationAvailability === "full"
+                  ? "Currently full"
+                  : "Not open"}
           </p>
           <ul className="mt-6 space-y-3 text-sm text-keepers-greige">
             {trip.meetingPoint ? (
@@ -186,11 +192,22 @@ export default async function AdventureDetailPage({
             ) : null}
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-keepers-stone">
-            Adventure registration is completed by approved members in the
-            Keepers App. This website does not process registrations directly.
+            {isJoinableAdventure(trip)
+              ? "Adventure registration is completed by approved members in the Keepers App. This website does not process registrations directly."
+              : "Join Adventure is available for published upcoming trips. This page remains as a record of the published adventure."}
           </p>
           <div className="mt-8 flex flex-col gap-3">
-            <Button href={CTA.becomeKeeper.href}>Become a Keeper</Button>
+            {isJoinableAdventure(trip) ? (
+              <Button href={`/join/${trip.id}`}>
+                {homeCopy.adventures.joinAdventure}
+              </Button>
+            ) : null}
+            <Button
+              href={CTA.becomeKeeper.href}
+              variant={isJoinableAdventure(trip) ? "secondary" : "primary"}
+            >
+              Become a Keeper
+            </Button>
             <Button href="/adventures" variant="secondary">
               All adventures
             </Button>

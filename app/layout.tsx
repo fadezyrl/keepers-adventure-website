@@ -3,7 +3,8 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { RevealObserver } from "@/components/ui/Reveal";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/site";
+import { SITE_URL, buildMetadata } from "@/lib/site";
+import { getWebsiteContent } from "@/lib/website-content";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -19,24 +20,32 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  ...buildMetadata({ description: SITE_DESCRIPTION }),
-  applicationName: SITE_NAME,
-  icons: {
-    icon: "/brand/favicon.png",
-    apple: "/brand/apple-touch-icon.png",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWebsiteContent();
+  return {
+    metadataBase: new URL(SITE_URL),
+    ...buildMetadata({
+      description: seo.defaultDescription,
+      image: seo.ogImageUrl,
+    }),
+    applicationName: seo.siteName,
+    icons: {
+      icon: "/brand/favicon.png",
+      apple: "/brand/apple-touch-icon.png",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#121212",
   colorScheme: "dark",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: LayoutProps<"/">): React.ReactElement {
+}: LayoutProps<"/">): Promise<React.ReactElement> {
+  const content = await getWebsiteContent();
+
   return (
     <html
       lang="en"
@@ -57,11 +66,29 @@ export default function RootLayout({
           Skip to content
         </a>
         <RevealObserver />
-        <SiteHeader />
+        <SiteHeader
+          primaryNav={content.navigation.primary}
+          footerNav={content.navigation.footer}
+          ctaLabel={content.navigation.ctaLabel}
+          ctaHref={content.navigation.ctaHref}
+          tagline={content.footer.tagline}
+          instagramUrl={content.contact.instagramUrl}
+          instagramHandle={content.contact.instagramHandle}
+        />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter
+          footerNav={content.navigation.footer}
+          tagline={content.footer.tagline}
+          closing={content.footer.closing}
+          appNote={content.footer.appNote}
+          copyright={content.footer.copyright}
+          supportEmail={content.contact.supportEmail}
+          helloEmail={content.contact.helloEmail}
+          instagramUrl={content.contact.instagramUrl}
+          instagramHandle={content.contact.instagramHandle}
+        />
       </body>
     </html>
   );

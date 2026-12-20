@@ -4,12 +4,21 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { homeCopy } from "@/data/site-copy";
 import { getPublicAcademy } from "@/lib/api";
+import { buildMetadata } from "@/lib/site";
+import { getWebsiteContent } from "@/lib/website-content";
 
-export const metadata: Metadata = {
-  title: "Keepers Academy",
-  description:
-    "Learn the terrain with Keepers Academy — structured training for responsible adventure.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWebsiteContent();
+  return buildMetadata({
+    title: seo.pages.academy?.title || "Keepers Academy",
+    description:
+      seo.pages.academy?.description ||
+      "Learn the terrain with Keepers Academy — structured training for responsible adventure.",
+    path: "/academy",
+    image: seo.ogImageUrl,
+    siteName: seo.siteName,
+  });
+}
 
 export default async function AcademyPage(): Promise<React.ReactElement> {
   const { data, error } = await getPublicAcademy();

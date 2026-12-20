@@ -252,6 +252,74 @@ html.reveal-ready [data-reveal="media"].is-visible img {
   background: rgba(255, 107, 0, 0.45);
 }
 
+.past-showcase,
+.upcoming-showcase {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.past-showcase-card,
+.upcoming-card {
+  min-height: 320px;
+}
+
+.upcoming-card {
+  display: grid;
+}
+
+.upcoming-card-media {
+  min-height: 240px;
+}
+
+@media (max-width: 640px) {
+  .past-showcase-card,
+  .upcoming-card,
+  .past-showcase-featured,
+  .past-showcase-tall,
+  .upcoming-card-featured {
+    min-height: 360px;
+  }
+
+  .upcoming-card-media {
+    min-height: 220px;
+  }
+}
+
+@media (min-width: 900px) {
+  .past-showcase {
+    grid-template-columns: 1.35fr 0.85fr;
+    grid-auto-rows: minmax(240px, auto);
+    gap: 1.5rem;
+  }
+
+  .past-showcase-featured {
+    grid-row: span 2;
+    min-height: 640px;
+  }
+
+  .past-showcase-tall {
+    min-height: 420px;
+  }
+
+  .upcoming-showcase {
+    gap: 1.75rem;
+  }
+
+  .upcoming-card {
+    grid-template-columns: 0.92fr 1.08fr;
+    min-height: 280px;
+  }
+
+  .upcoming-card-featured {
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 420px;
+  }
+
+  .upcoming-card-media {
+    min-height: 100%;
+  }
+}
+
 .mobile-nav-panel {
   position: fixed;
   inset: 0;

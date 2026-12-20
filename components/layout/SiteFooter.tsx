@@ -1,8 +1,31 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { CONTACTS, NAV_FOOTER, SITE_CLOSING, SITE_TAGLINE } from "@/lib/site";
+import type { WebsiteNavItem } from "@/lib/types";
 
-export const SiteFooter = (): React.ReactElement => (
+type SiteFooterProps = {
+  footerNav?: WebsiteNavItem[];
+  tagline?: string;
+  closing?: string;
+  appNote?: string;
+  copyright?: string;
+  supportEmail?: string;
+  helloEmail?: string;
+  instagramUrl?: string;
+  instagramHandle?: string;
+};
+
+export const SiteFooter = ({
+  footerNav = [...NAV_FOOTER],
+  tagline = SITE_TAGLINE,
+  closing = SITE_CLOSING,
+  appNote = "The Keepers App is the home for membership, adventure registration, Academy, and convoy tools. Store listings will be linked here when published.",
+  copyright = "© 2026 Keepers Adventures. All rights reserved.",
+  supportEmail = CONTACTS.supportEmail,
+  helloEmail = CONTACTS.helloEmail,
+  instagramUrl = CONTACTS.instagramUrl,
+  instagramHandle = CONTACTS.instagramHandle,
+}: SiteFooterProps): React.ReactElement => (
   <footer className="border-t border-[var(--keepers-line)] bg-[#0a0a0a]">
     <div
       className="section-pad grid gap-14 py-16 md:grid-cols-[1.35fr_1fr_1fr] md:gap-12 md:py-20"
@@ -11,17 +34,17 @@ export const SiteFooter = (): React.ReactElement => (
       <div>
         <BrandLogo variant="complete" tone="dark" height={48} />
         <p className="mt-7 max-w-sm font-display text-2xl leading-snug text-keepers-ivory md:text-[1.85rem]">
-          {SITE_TAGLINE}
+          {tagline}
         </p>
         <p className="mt-5 text-sm tracking-[0.12em] uppercase text-keepers-stone">
-          {SITE_CLOSING}
+          {closing}
         </p>
       </div>
 
       <div>
         <p className="eyebrow mb-6">Explore</p>
         <ul className="space-y-3.5">
-          {NAV_FOOTER.map((item) => (
+          {footerNav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
@@ -39,41 +62,39 @@ export const SiteFooter = (): React.ReactElement => (
         <ul className="space-y-3.5 text-keepers-greige">
           <li>
             <a
-              href={`mailto:${CONTACTS.supportEmail}`}
+              href={`mailto:${supportEmail}`}
               className="hover:text-keepers-orange"
             >
-              {CONTACTS.supportEmail}
+              {supportEmail}
             </a>
           </li>
           <li>
             <a
-              href={`mailto:${CONTACTS.helloEmail}`}
+              href={`mailto:${helloEmail}`}
               className="hover:text-keepers-orange"
             >
-              {CONTACTS.helloEmail}
+              {helloEmail}
             </a>
           </li>
           <li>
             <a
-              href={CONTACTS.instagramUrl}
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-keepers-orange"
             >
-              Instagram {CONTACTS.instagramHandle}
+              Instagram {instagramHandle}
             </a>
           </li>
         </ul>
         <p className="mt-9 max-w-xs text-sm leading-relaxed text-keepers-stone">
-          The Keepers App is the home for membership, adventure registration,
-          Academy, and convoy tools. Store listings will be linked here when
-          published.
+          {appNote}
         </p>
       </div>
     </div>
 
     <div className="section-pad flex flex-col gap-3 border-t border-[var(--keepers-line)] py-6 text-sm text-keepers-stone md:flex-row md:items-center md:justify-between">
-      <p>© 2026 Keepers Adventures. All rights reserved.</p>
+      <p>{copyright}</p>
       <div className="flex gap-6">
         <Link href="/privacy" className="hover:text-keepers-ivory">
           Privacy Policy

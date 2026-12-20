@@ -1,27 +1,32 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CONTACTS, buildMetadata } from "@/lib/site";
+import { buildMetadata } from "@/lib/site";
+import { getWebsiteContent } from "@/lib/website-content";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Contact",
-  description:
-    "Contact Keepers Adventures for membership, adventure, partnership, or app support enquiries.",
-  path: "/contact",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo, contact } = await getWebsiteContent();
+  return buildMetadata({
+    title: seo.pages.contact?.title || "Contact",
+    description: seo.pages.contact?.description || contact.intro,
+    path: "/contact",
+    image: seo.ogImageUrl,
+  });
+}
 
-export default function ContactPage(): React.ReactElement {
+export default async function ContactPage(): Promise<React.ReactElement> {
+  const { contact } = await getWebsiteContent();
+
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-12">
-        <SectionHeading eyebrow="Contact" title="GET IN TOUCH." />
+        <SectionHeading eyebrow="Contact" title={contact.headline} />
         <p
           className="mt-6 max-w-2xl text-keepers-greige"
           data-reveal="rise"
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
-          Membership questions, adventure enquiries, partnerships, and app
-          support. We respond within 1–2 business days.
+          {contact.intro}
         </p>
       </div>
 
@@ -43,22 +48,20 @@ export default function ContactPage(): React.ReactElement {
         >
           <p className="eyebrow">Become a Keeper</p>
           <h2 className="mt-4 font-display text-3xl text-keepers-ivory">
-            Membership is approved through the Keepers App.
+            {contact.membershipTitle}
           </h2>
           <p className="mt-4 leading-relaxed text-keepers-greige">
-            Create an account in the app, complete your profile, and wait for
-            approval. Use this form if you need help getting started or have a
-            partnership enquiry.
+            {contact.membershipBody}
           </p>
           <dl className="mt-8 space-y-5 text-keepers-greige">
             <div>
               <dt className="eyebrow text-keepers-stone">Support</dt>
               <dd className="mt-2">
                 <a
-                  href={`mailto:${CONTACTS.supportEmail}`}
+                  href={`mailto:${contact.supportEmail}`}
                   className="text-keepers-ivory underline underline-offset-4"
                 >
-                  {CONTACTS.supportEmail}
+                  {contact.supportEmail}
                 </a>
               </dd>
             </div>
@@ -66,10 +69,10 @@ export default function ContactPage(): React.ReactElement {
               <dt className="eyebrow text-keepers-stone">General</dt>
               <dd className="mt-2">
                 <a
-                  href={`mailto:${CONTACTS.helloEmail}`}
+                  href={`mailto:${contact.helloEmail}`}
                   className="text-keepers-ivory underline underline-offset-4"
                 >
-                  {CONTACTS.helloEmail}
+                  {contact.helloEmail}
                 </a>
               </dd>
             </div>
@@ -77,12 +80,12 @@ export default function ContactPage(): React.ReactElement {
               <dt className="eyebrow text-keepers-stone">Instagram</dt>
               <dd className="mt-2">
                 <a
-                  href={CONTACTS.instagramUrl}
+                  href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-keepers-ivory underline underline-offset-4"
                 >
-                  {CONTACTS.instagramHandle}
+                  {contact.instagramHandle}
                 </a>
               </dd>
             </div>

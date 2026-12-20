@@ -1,5 +1,5 @@
-// Static fallbacks used when /public/documents/:slug is unavailable.
-// Privacy text mirrors the admin portal privacy policy (updated 5 December 2026).
+// Public website legal copy. Used when the CMS document is missing or still the
+// demo-1.0 placeholder. Privacy text mirrors the admin portal policy (5 December 2026).
 
 export interface LegalFallback {
   title: string;
@@ -45,11 +45,11 @@ Questions about this policy: hello@keepersadventures.ae. App support: support@ke
 };
 
 export const TERMS_FALLBACK: LegalFallback = {
-  title: "Terms of Service",
-  updated: null,
+  title: "Terms & Conditions",
+  updated: "13 November 2026",
   content: `## Overview
 
-These Terms and Conditions govern membership and participation in Keepers Adventures 4x4 expeditions, events, workshops and related club services. By creating an account or joining an adventure you agree to follow these terms and all published club protocols.
+These Terms & Conditions govern membership and participation in Keepers Adventures 4x4 expeditions, events, workshops and related club services. By creating an account or joining an adventure you agree to follow these terms and all published club protocols.
 
 ## Membership
 
