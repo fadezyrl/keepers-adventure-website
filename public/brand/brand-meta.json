@@ -1,0 +1,17 @@
+{
+  "complete": {
+    "width": 1400,
+    "height": 349,
+    "aspect": 4.0115
+  },
+  "emblem": {
+    "width": 1024,
+    "height": 1024,
+    "aspect": 1
+  },
+  "wordmark": {
+    "width": 1400,
+    "height": 349,
+    "aspect": 4.0115
+  }
+}

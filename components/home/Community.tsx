@@ -1,0 +1,62 @@
+import Image from "next/image";
+import { Button } from "@/components/ui/Button";
+import { homeCopy } from "@/data/site-copy";
+
+export const Community = (): React.ReactElement => (
+  <section className="relative overflow-hidden bg-keepers-charcoal">
+    <div className="grid lg:grid-cols-12">
+      <div className="relative min-h-[58vh] lg:col-span-7 lg:min-h-[88vh]">
+        <Image
+          src="/media/gallery/04-liwa.jpg"
+          alt="Desert expedition atmosphere"
+          fill
+          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 58vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-keepers-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-keepers-charcoal/80" />
+      </div>
+
+      <div className="section-pad relative z-10 flex flex-col justify-center py-16 lg:col-span-5 lg:py-24">
+        <p className="eyebrow text-keepers-sand">Community</p>
+        <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.95] text-keepers-ivory whitespace-pre-line">
+          {homeCopy.community.headline}
+        </h2>
+        <p className="mt-8 max-w-md text-lg leading-relaxed text-keepers-greige">
+          {homeCopy.community.body}
+        </p>
+        <div className="mt-10">
+          <Button href="/community" variant="secondary">
+            Enter the community
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div className="section-pad grid gap-4 pb-16 pt-2 sm:grid-cols-12 sm:gap-5 md:pb-20">
+      <figure className="relative aspect-[16/10] overflow-hidden sm:col-span-7">
+        <Image
+          src="/media/gallery/05-night.jpg"
+          alt="Night convoy under desert sky"
+          fill
+          className="object-cover"
+          sizes="(max-width: 640px) 100vw, 58vw"
+        />
+      </figure>
+      <figure className="relative aspect-[4/5] overflow-hidden sm:col-span-5 sm:mt-12">
+        <Image
+          src="/media/gallery/06-jebel.jpg"
+          alt="Mountain trail convoy"
+          fill
+          className="object-cover"
+          sizes="(max-width: 640px) 100vw, 40vw"
+        />
+        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-keepers-black to-transparent p-5 md:p-7">
+          <p className="eyebrow text-keepers-sand">Rangers · Pre-Rangers</p>
+          <p className="mt-2 font-display text-2xl text-keepers-ivory md:text-3xl">
+            Guided by those who know the terrain.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+);

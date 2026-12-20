@@ -1,0 +1,42 @@
+import Image from "next/image";
+import { Button } from "@/components/ui/Button";
+import { homeCopy } from "@/data/site-copy";
+
+export const GarageTeaser = (): React.ReactElement => (
+  <section className="surface-light overflow-hidden bg-keepers-warm section-band">
+    <div className="section-pad grid gap-12 lg:grid-cols-12 lg:gap-8 lg:items-end">
+      <div className="lg:col-span-4 lg:pb-8">
+        <p className="eyebrow">Garage</p>
+        <h2 className="mt-5 font-display text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[0.95] text-keepers-ink whitespace-pre-line">
+          {homeCopy.garage.headline}
+        </h2>
+        <p className="mt-8 max-w-sm text-lg leading-relaxed text-keepers-ink-soft">
+          {homeCopy.garage.body}
+        </p>
+        <div className="mt-10">
+          <Button href="/garage" variant="secondary" tone="light">
+            Enter the garage
+          </Button>
+        </div>
+      </div>
+
+      <div className="relative min-h-[420px] lg:col-span-8 lg:min-h-[620px]">
+        <Image
+          src="/media/vehicles/primary.jpg"
+          alt="Off-road vehicle build detail"
+          fill
+          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 66vw"
+        />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-keepers-ink/55 to-transparent p-6 md:p-8">
+          <p className="text-[0.7rem] font-semibold tracking-[0.16em] uppercase text-keepers-warm">
+            Vehicle culture
+          </p>
+          <p className="mt-2 max-w-md font-display text-2xl text-keepers-ivory md:text-3xl">
+            The machines that carry the convoy into unexplored ground.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
