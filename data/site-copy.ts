@@ -29,7 +29,7 @@ export const homeCopy = {
   pastAdventures: {
     headline: "Past Adventures",
     support:
-      "Completed and earlier published drives, shown so visitors can understand the Keepers experience, community, and terrain.",
+      "Completed drives, shown so visitors can understand the Keepers experience, community, and terrain.",
     placeholderNotice:
       "These cards are temporary visual layouts. They are not official Keepers trip history. Replace them when completed-trip photography and details are supplied.",
     empty:

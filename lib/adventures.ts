@@ -88,15 +88,42 @@ export const isUpcomingAdventure = (adventure: PublicAdventure): boolean => {
   return adventure.date >= getClubToday();
 };
 
-export const isPastAdventure = (adventure: PublicAdventure): boolean => {
-  if (adventure.status === "completed") return true;
-  if (adventure.status && adventure.status !== "published") return false;
-  if (!adventure.date) return false;
-  return adventure.date < getClubToday();
+export const isPastAdventure = (adventure: PublicAdventure): boolean =>
+  adventure.status === "completed";
+
+const clubClock = (): { date: string; time: string } => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: TRIP_TIME_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date())
+      .map((part) => [part.type, part.value]),
+  );
+  return {
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    time: `${parts.hour}:${parts.minute}`,
+  };
 };
 
-export const isJoinableAdventure = (adventure: PublicAdventure): boolean =>
-  adventure.status === "published" && isUpcomingAdventure(adventure);
+export const isJoinableAdventure = (adventure: PublicAdventure): boolean => {
+  if (adventure.status !== "published" || !isUpcomingAdventure(adventure)) {
+    return false;
+  }
+  if (adventure.registrationAvailability !== "open") return false;
+  if (!adventure.date) return true;
+  const clock = clubClock();
+  if (adventure.date > clock.date) return true;
+  if (adventure.date < clock.date) return false;
+  const time = adventure.time ? adventure.time.slice(0, 5) : "";
+  if (!time) return true;
+  return clock.time < time;
+};
 
 export const getAdventureCoverSrc = (
   adventure: PublicAdventure,
