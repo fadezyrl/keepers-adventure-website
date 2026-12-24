@@ -13,7 +13,7 @@ export const FinalCta = async (): Promise<React.ReactElement> => {
 
       <div className="section-pad relative z-10 max-w-5xl">
         <p className="eyebrow" data-reveal="rise">
-          Start here
+          {final.eyebrow}
         </p>
         <h2
           className="mt-6 font-display text-[clamp(3rem,8vw,6rem)] leading-[0.9] tracking-[-0.03em] text-keepers-ink"
@@ -44,7 +44,7 @@ export const FinalCta = async (): Promise<React.ReactElement> => {
         <p className="mt-12 text-sm tracking-[0.14em] uppercase text-keepers-muted-warm">
           {footer.closing}
           <span className="mx-3 text-keepers-orange">·</span>
-          App store links will appear when published.
+          {final.appNote}
         </p>
       </div>
     </section>

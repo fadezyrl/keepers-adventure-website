@@ -29,7 +29,7 @@ export default async function CommunityPage(): Promise<React.ReactElement> {
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-16">
-        <SectionHeading eyebrow="Community" title={community.headline} />
+        <SectionHeading eyebrow={community.pageEyebrow} title={community.headline} />
         <p
           className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige"
           data-reveal="rise"
@@ -54,22 +54,9 @@ export default async function CommunityPage(): Promise<React.ReactElement> {
       </div>
 
       <div className="section-pad grid gap-10 py-20 md:grid-cols-3">
-        {[
-          {
-            title: "Rangers",
-            text: "Experienced organizers who create adventures, scout routes, and uphold safety standards.",
-          },
-          {
-            title: "Pre-Rangers",
-            text: "Developing leaders supporting operations, convoy readiness, and member experience.",
-          },
-          {
-            title: "Members",
-            text: "The collective — registering for drives, building capability, and contributing to community culture.",
-          },
-        ].map((item, index) => (
+        {community.roles.map((item, index) => (
           <div
-            key={item.title}
+            key={`${item.title}-${index}`}
             className="border-t border-keepers-orange pt-6"
             data-reveal="rise"
             style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
@@ -85,14 +72,17 @@ export default async function CommunityPage(): Promise<React.ReactElement> {
       </div>
 
       <div className="section-pad pb-16">
-        <h2 className="font-display text-4xl text-keepers-ivory">Gallery</h2>
+        <h2 className="font-display text-4xl text-keepers-ivory">
+          {community.galleryHeadline}
+        </h2>
         <div className="mt-8">
           {galleryRes.error ? (
-            <p className="text-keepers-greige">
-              Gallery photos are temporarily unavailable.
-            </p>
+            <p className="text-keepers-greige">{community.galleryUnavailable}</p>
           ) : (
-            <PublicGalleryStrip items={gallery} />
+            <PublicGalleryStrip
+              items={gallery}
+              emptyMessage={community.galleryEmpty}
+            />
           )}
         </div>
       </div>
@@ -104,19 +94,17 @@ export default async function CommunityPage(): Promise<React.ReactElement> {
         >
           <div className="relative min-h-[280px]">
             <MediaImage
-              src="/media/gallery/07-fossil.jpg"
-              alt="Shared expedition landscape"
+              src={community.appImageUrl}
+              alt={community.appImageAlt}
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
           <div className="flex flex-col justify-center p-8 md:p-12">
             <h2 className="font-display text-4xl text-keepers-ivory">
-              Live the community in the app
+              {community.appHeadline}
             </h2>
             <p className="mt-4 text-keepers-greige leading-relaxed">
-              The Keepers App hosts the community feed, member discovery, trip
-              chat, and adventure albums for approved members. This public page
-              introduces the culture — membership unlocks participation.
+              {community.appBody}
             </p>
             <div className="mt-8">
               <Button href={navigation.ctaHref}>{navigation.ctaLabel}</Button>

@@ -7,20 +7,28 @@ type SiteFooterProps = {
   footerNav?: WebsiteNavItem[];
   tagline?: string;
   closing?: string;
+  exploreLabel?: string;
+  connectLabel?: string;
   appNote?: string;
   copyright?: string;
   supportEmail?: string;
   helloEmail?: string;
   instagramUrl?: string;
   instagramHandle?: string;
+  privacyLabel?: string;
+  termsLabel?: string;
 };
 
 export const SiteFooter = ({
   footerNav = [...NAV_FOOTER],
   tagline = SITE_TAGLINE,
   closing = SITE_CLOSING,
+  exploreLabel = "Explore",
+  connectLabel = "Connect",
   appNote = "The Keepers App is the home for membership, adventure registration, Academy, and convoy tools. Store listings will be linked here when published.",
   copyright = "© 2026 Keepers Adventures. All rights reserved.",
+  privacyLabel = "Privacy Policy",
+  termsLabel = "Terms & Conditions",
   supportEmail = CONTACTS.supportEmail,
   helloEmail = CONTACTS.helloEmail,
   instagramUrl = CONTACTS.instagramUrl,
@@ -42,7 +50,7 @@ export const SiteFooter = ({
       </div>
 
       <div>
-        <p className="eyebrow mb-6">Explore</p>
+        <p className="eyebrow mb-6">{exploreLabel}</p>
         <ul className="space-y-3.5">
           {footerNav.map((item) => (
             <li key={item.href}>
@@ -58,7 +66,7 @@ export const SiteFooter = ({
       </div>
 
       <div>
-        <p className="eyebrow mb-6">Connect</p>
+        <p className="eyebrow mb-6">{connectLabel}</p>
         <ul className="space-y-3.5 text-keepers-greige">
           <li>
             <a
@@ -97,10 +105,10 @@ export const SiteFooter = ({
       <p>{copyright}</p>
       <div className="flex gap-6">
         <Link href="/privacy" className="hover:text-keepers-ivory">
-          Privacy Policy
+          {privacyLabel}
         </Link>
         <Link href="/terms" className="hover:text-keepers-ivory">
-          Terms & Conditions
+          {termsLabel}
         </Link>
       </div>
     </div>

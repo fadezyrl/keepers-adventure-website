@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { homeCopy } from "@/data/site-copy";
 import { getPublicSponsors } from "@/lib/api";
 import { buildMetadata } from "@/lib/site";
 import { getWebsiteContent } from "@/lib/website-content";
@@ -21,37 +20,30 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SponsorsPage(): Promise<React.ReactElement> {
-  const { data, error } = await getPublicSponsors();
+  const [{ data, error }, { sponsors: copy }] = await Promise.all([
+    getPublicSponsors(),
+    getWebsiteContent(),
+  ]);
   const sponsors = data?.items || [];
 
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-12">
-        <SectionHeading
-          eyebrow="Partners"
-          title={homeCopy.sponsors.headline}
-        />
+        <SectionHeading eyebrow={copy.pageEyebrow} title={copy.headline} />
         <p
           className="mt-6 max-w-2xl text-keepers-greige"
           data-reveal="rise"
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
-          Official approved partners only. Partnerships are managed through the
-          Keepers Admin Portal — this page never invents brands or claims.
+          {copy.pageIntro}
         </p>
       </div>
 
       <div className="section-pad pb-24">
         {error ? (
-          <EmptyState
-            title="Partners unavailable"
-            message="Sponsor records could not be loaded from the Keepers API."
-          />
+          <EmptyState title={copy.errorTitle} message={copy.errorMessage} />
         ) : sponsors.length === 0 ? (
-          <EmptyState
-            title="No partners listed yet"
-            message={homeCopy.sponsors.empty}
-          />
+          <EmptyState title={copy.pageEmptyTitle} message={copy.empty} />
         ) : (
           <ul className="grid gap-6 md:grid-cols-2">
             {sponsors.map((sponsor) => (
@@ -91,7 +83,7 @@ export default async function SponsorsPage(): Promise<React.ReactElement> {
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-keepers-orange"
                   >
-                    Visit partner
+                    {copy.visitLabel}
                   </a>
                 ) : null}
               </li>

@@ -20,7 +20,7 @@ export default async function ContactPage(): Promise<React.ReactElement> {
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-12">
-        <SectionHeading eyebrow="Contact" title={contact.headline} />
+        <SectionHeading eyebrow={contact.eyebrow} title={contact.headline} />
         <p
           className="mt-6 max-w-2xl text-keepers-greige"
           data-reveal="rise"
@@ -33,10 +33,18 @@ export default async function ContactPage(): Promise<React.ReactElement> {
       <div className="section-pad grid gap-14 pb-24 lg:grid-cols-[1.1fr_0.9fr]">
         <div data-reveal="rise">
           <h2 className="font-display text-3xl text-keepers-ivory">
-            Send a message
+            {contact.formHeading}
           </h2>
           <div className="mt-8">
-            <ContactForm />
+            <ContactForm
+              supportEmail={contact.supportEmail}
+              nameLabel={contact.nameLabel}
+              emailLabel={contact.emailLabel}
+              topicLabel={contact.topicLabel}
+              messageLabel={contact.messageLabel}
+              submitLabel={contact.submitLabel}
+              successNote={contact.successNote}
+            />
           </div>
         </div>
 
@@ -46,7 +54,7 @@ export default async function ContactPage(): Promise<React.ReactElement> {
           data-reveal="rise"
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
-          <p className="eyebrow">Become a Keeper</p>
+          <p className="eyebrow">{contact.membershipEyebrow}</p>
           <h2 className="mt-4 font-display text-3xl text-keepers-ivory">
             {contact.membershipTitle}
           </h2>
@@ -55,7 +63,7 @@ export default async function ContactPage(): Promise<React.ReactElement> {
           </p>
           <dl className="mt-8 space-y-5 text-keepers-greige">
             <div>
-              <dt className="eyebrow text-keepers-stone">Support</dt>
+              <dt className="eyebrow text-keepers-stone">{contact.supportLabel}</dt>
               <dd className="mt-2">
                 <a
                   href={`mailto:${contact.supportEmail}`}
@@ -66,7 +74,7 @@ export default async function ContactPage(): Promise<React.ReactElement> {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow text-keepers-stone">General</dt>
+              <dt className="eyebrow text-keepers-stone">{contact.generalLabel}</dt>
               <dd className="mt-2">
                 <a
                   href={`mailto:${contact.helloEmail}`}
@@ -77,7 +85,7 @@ export default async function ContactPage(): Promise<React.ReactElement> {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow text-keepers-stone">Instagram</dt>
+              <dt className="eyebrow text-keepers-stone">{contact.instagramLabel}</dt>
               <dd className="mt-2">
                 <a
                   href={contact.instagramUrl}

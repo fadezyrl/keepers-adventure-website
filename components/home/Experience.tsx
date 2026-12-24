@@ -11,7 +11,7 @@ export const Experience = async (): Promise<React.ReactElement> => {
           <div className="lg:col-span-7">
             <SectionHeading
               tone="light"
-              eyebrow="The Keepers Experience"
+              eyebrow={experience.eyebrow}
               title={experience.headline}
             />
           </div>

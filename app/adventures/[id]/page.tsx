@@ -3,10 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { homeCopy } from "@/data/site-copy";
 import { formatTime, isJoinableAdventure } from "@/lib/adventures";
 import { getPublicAdventure } from "@/lib/api";
-import { CTA } from "@/lib/site";
+import { getWebsiteContent } from "@/lib/website-content";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -26,8 +25,8 @@ export async function generateMetadata({
   };
 }
 
-const formatDate = (value: string | null): string => {
-  if (!value) return "Date to be announced";
+const formatDate = (value: string | null, fallback: string): string => {
+  if (!value) return fallback;
   try {
     return new Intl.DateTimeFormat("en-GB", {
       weekday: "long",
@@ -44,19 +43,18 @@ export default async function AdventureDetailPage({
   params,
 }: PageProps): Promise<React.ReactElement> {
   const { id } = await params;
-  const { data: trip, error } = await getPublicAdventure(id);
+  const [{ data: trip, error }, { adventures: copy, navigation }] =
+    await Promise.all([getPublicAdventure(id), getWebsiteContent()]);
 
   if (!trip && !error) notFound();
   if (!trip) {
     return (
       <div className="section-pad py-32">
-        <h1 className="font-display text-4xl">Adventure unavailable</h1>
-        <p className="mt-4 text-keepers-greige">
-          We could not load this adventure from the Keepers API.
-        </p>
+        <h1 className="font-display text-4xl">{copy.detailUnavailableTitle}</h1>
+        <p className="mt-4 text-keepers-greige">{copy.detailUnavailableBody}</p>
         <div className="mt-8">
           <Button href="/adventures" variant="secondary">
-            Back to adventures
+            {copy.backToAdventures}
           </Button>
         </div>
       </div>
@@ -64,9 +62,7 @@ export default async function AdventureDetailPage({
   }
 
   const cover =
-    trip.coverImage ||
-    trip.gallery?.[0]?.url ||
-    "/media/trips/liwa.jpg";
+    trip.coverImage || trip.gallery?.[0]?.url || copy.fallbackCoverUrl;
 
   return (
     <article>
@@ -82,7 +78,7 @@ export default async function AdventureDetailPage({
         <div className="absolute inset-0 bg-gradient-to-t from-keepers-black via-keepers-black/55 to-keepers-black/30" />
         <div className="section-pad relative z-10 flex min-h-[70svh] flex-col justify-end pb-14 pt-32">
           <p className="eyebrow text-keepers-sand">
-            {formatDate(trip.date)}
+            {formatDate(trip.date, copy.dateTba)}
             {formatTime(trip.time) ? ` · ${formatTime(trip.time)}` : ""}
             {trip.difficulty ? ` · ${trip.difficulty}` : ""}
           </p>
@@ -90,7 +86,7 @@ export default async function AdventureDetailPage({
             {trip.title}
           </h1>
           <p className="mt-4 text-lg text-keepers-greige">
-            {trip.locationLabel || trip.destination || "Location TBA"}
+            {trip.locationLabel || trip.destination || copy.locationTba}
           </p>
         </div>
       </header>
@@ -99,7 +95,7 @@ export default async function AdventureDetailPage({
         <div className="space-y-10">
           {trip.description ? (
             <section>
-              <h2 className="eyebrow mb-4">About this adventure</h2>
+              <h2 className="eyebrow mb-4">{copy.aboutHeading}</h2>
               <p className="whitespace-pre-line text-lg leading-relaxed text-keepers-greige">
                 {trip.description}
               </p>
@@ -108,7 +104,7 @@ export default async function AdventureDetailPage({
 
           {trip.routeSummary ? (
             <section>
-              <h2 className="eyebrow mb-4">Route</h2>
+              <h2 className="eyebrow mb-4">{copy.routeHeading}</h2>
               <p className="whitespace-pre-line leading-relaxed text-keepers-greige">
                 {trip.routeSummary}
               </p>
@@ -117,7 +113,7 @@ export default async function AdventureDetailPage({
 
           {trip.vehicleRequirements ? (
             <section>
-              <h2 className="eyebrow mb-4">Requirements</h2>
+              <h2 className="eyebrow mb-4">{copy.requirementsHeading}</h2>
               <p className="whitespace-pre-line leading-relaxed text-keepers-greige">
                 {trip.vehicleRequirements}
               </p>
@@ -126,7 +122,7 @@ export default async function AdventureDetailPage({
 
           {trip.instructions ? (
             <section>
-              <h2 className="eyebrow mb-4">Safety & instructions</h2>
+              <h2 className="eyebrow mb-4">{copy.safetyHeading}</h2>
               <p className="whitespace-pre-line leading-relaxed text-keepers-greige">
                 {trip.instructions}
               </p>
@@ -135,7 +131,7 @@ export default async function AdventureDetailPage({
 
           {trip.gallery && trip.gallery.length > 0 ? (
             <section>
-              <h2 className="eyebrow mb-4">Gallery</h2>
+              <h2 className="eyebrow mb-4">{copy.galleryHeading}</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {trip.gallery.map((item) => (
                   <div key={item.url} className="relative aspect-[4/3] overflow-hidden">
@@ -155,16 +151,16 @@ export default async function AdventureDetailPage({
 
         <aside className="h-fit border border-[var(--keepers-line)] bg-keepers-charcoal p-6 md:p-8 lg:sticky lg:top-28">
           <p className="eyebrow">
-            {isJoinableAdventure(trip) ? "Registration" : "Archive"}
+            {isJoinableAdventure(trip) ? copy.registrationEyebrow : copy.archiveEyebrow}
           </p>
           <p className="mt-3 font-display text-3xl text-keepers-ivory">
             {!isJoinableAdventure(trip)
-              ? "This adventure has already taken place"
+              ? copy.alreadyTakenPlace
               : trip.registrationAvailability === "open"
-                ? "Spaces available"
+                ? copy.spacesAvailable
                 : trip.registrationAvailability === "full"
-                  ? "Currently full"
-                  : "Not open"}
+                  ? copy.currentlyFull
+                  : copy.notOpen}
           </p>
           <ul className="mt-6 space-y-3 text-sm text-keepers-greige">
             {trip.meetingPoint ? (
@@ -192,31 +188,27 @@ export default async function AdventureDetailPage({
             ) : null}
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-keepers-stone">
-            {isJoinableAdventure(trip)
-              ? "Adventure registration is completed by approved members in the Keepers App. This website does not process registrations directly."
-              : "Join Adventure is available for published upcoming trips. This page remains as a record of the published adventure."}
+            {isJoinableAdventure(trip) ? copy.registrationNote : copy.archiveNote}
           </p>
           <div className="mt-8 flex flex-col gap-3">
             {isJoinableAdventure(trip) ? (
-              <Button href={`/join/${trip.id}`}>
-                {homeCopy.adventures.joinAdventure}
-              </Button>
+              <Button href={`/join/${trip.id}`}>{copy.joinAdventure}</Button>
             ) : null}
             <Button
-              href={CTA.becomeKeeper.href}
+              href={navigation.ctaHref}
               variant={isJoinableAdventure(trip) ? "secondary" : "primary"}
             >
-              Become a Keeper
+              {copy.becomeKeeperLabel}
             </Button>
             <Button href="/adventures" variant="secondary">
-              All adventures
+              {copy.allAdventuresLabel}
             </Button>
           </div>
           <p className="mt-6 text-xs text-keepers-stone">
             <Link href="/contact" className="underline underline-offset-4">
-              Contact support
+              {copy.contactSupportLabel}
             </Link>{" "}
-            if you need help with membership or the app.
+            {copy.contactSupportNote}
           </p>
         </aside>
       </div>

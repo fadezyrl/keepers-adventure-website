@@ -21,6 +21,7 @@ type SiteHeaderProps = {
   tagline?: string;
   instagramUrl?: string;
   instagramHandle?: string;
+  menuLabel?: string;
 };
 
 const SCROLL_TOP_THRESHOLD = 24;
@@ -34,6 +35,7 @@ export const SiteHeader = ({
   tagline = SITE_TAGLINE,
   instagramUrl = CONTACTS.instagramUrl,
   instagramHandle = CONTACTS.instagramHandle,
+  menuLabel = "Menu",
 }: SiteHeaderProps): React.ReactElement => {
   const pathname = usePathname();
   const mobileLinks = [
@@ -163,7 +165,7 @@ export const SiteHeader = ({
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="sr-only">Menu</span>
+            <span className="sr-only">{menuLabel}</span>
             <span className="relative block h-3.5 w-6">
               <span
                 className={`absolute left-0 h-px w-full bg-keepers-ivory transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -201,7 +203,7 @@ export const SiteHeader = ({
             className="mobile-nav-item eyebrow text-keepers-sand"
             style={{ ["--i" as string]: 0 }}
           >
-            Menu
+            {menuLabel}
           </p>
 
           <ul className="mt-6">

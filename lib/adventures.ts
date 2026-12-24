@@ -128,10 +128,11 @@ export const isJoinableAdventure = (adventure: PublicAdventure): boolean => {
 export const getAdventureCoverSrc = (
   adventure: PublicAdventure,
   index = 0,
+  fallbackCoverUrl?: string,
 ): string => {
   if (adventure.coverImage) return adventure.coverImage;
   if (adventure.gallery?.[0]?.url) return adventure.gallery[0].url;
-  return getFallbackCover(adventure.id || String(index)).src;
+  return fallbackCoverUrl || getFallbackCover(adventure.id || String(index)).src;
 };
 
 export const AVAILABILITY_LABELS = {

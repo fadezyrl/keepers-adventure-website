@@ -63,7 +63,7 @@ export default async function RootLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-keepers-orange focus:px-4 focus:py-3 focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.18em] focus:text-keepers-black"
         >
-          Skip to content
+          {content.navigation.skipLabel}
         </a>
         <RevealObserver />
         <SiteHeader
@@ -74,6 +74,7 @@ export default async function RootLayout({
           tagline={content.footer.tagline}
           instagramUrl={content.contact.instagramUrl}
           instagramHandle={content.contact.instagramHandle}
+          menuLabel={content.navigation.menuLabel}
         />
         <main id="main" className="flex-1">
           {children}
@@ -84,6 +85,10 @@ export default async function RootLayout({
           closing={content.footer.closing}
           appNote={content.footer.appNote}
           copyright={content.footer.copyright}
+          exploreLabel={content.footer.exploreLabel}
+          connectLabel={content.footer.connectLabel}
+          privacyLabel={content.legal.privacyLabel}
+          termsLabel={content.legal.termsLabel}
           supportEmail={content.contact.supportEmail}
           helloEmail={content.contact.helloEmail}
           instagramUrl={content.contact.instagramUrl}

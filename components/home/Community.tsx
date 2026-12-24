@@ -29,7 +29,7 @@ export const Community = async (): Promise<React.ReactElement> => {
 
         <div className="section-pad relative z-10 flex flex-col justify-center py-16 lg:col-span-5 lg:py-24">
           <p className="eyebrow text-keepers-sand" data-reveal="rise">
-            Community
+            {community.eyebrow}
           </p>
           <h2
             className="mt-5 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.95] text-keepers-ivory whitespace-pre-line"
@@ -50,8 +50,8 @@ export const Community = async (): Promise<React.ReactElement> => {
             data-reveal="rise"
             style={{ ["--reveal-delay" as string]: "240ms" }}
           >
-            <Button href="/community" variant="secondary">
-              Enter the community
+            <Button href={community.ctaHref} variant="secondary">
+              {community.ctaLabel}
             </Button>
           </div>
         </div>
@@ -63,8 +63,8 @@ export const Community = async (): Promise<React.ReactElement> => {
           data-reveal="media"
         >
           <MediaImage
-            src={secondary?.image || "/media/gallery/05-night.jpg"}
-            alt={secondary?.caption || "Night convoy under desert sky"}
+            src={secondary?.image || community.collageImage1Url}
+            alt={secondary?.caption || community.collageImage1Alt}
             sizes="(max-width: 640px) 100vw, 58vw"
           />
         </figure>
@@ -74,14 +74,14 @@ export const Community = async (): Promise<React.ReactElement> => {
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
           <MediaImage
-            src={tertiary?.image || "/media/gallery/06-jebel.jpg"}
-            alt={tertiary?.caption || "Mountain trail convoy"}
+            src={tertiary?.image || community.collageImage2Url}
+            alt={tertiary?.caption || community.collageImage2Alt}
             sizes="(max-width: 640px) 100vw, 40vw"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-keepers-black to-transparent p-5 md:p-7">
-            <p className="eyebrow text-keepers-sand">Rangers · Pre-Rangers</p>
+            <p className="eyebrow text-keepers-sand">{community.collageEyebrow}</p>
             <p className="mt-2 font-display text-2xl text-keepers-ivory md:text-3xl">
-              Guided by those who know the terrain.
+              {community.collageHeadline}
             </p>
           </figcaption>
         </figure>

@@ -3,6 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { CONTACTS } from "@/lib/site";
 
+type ContactFormProps = {
+  supportEmail?: string;
+  nameLabel?: string;
+  emailLabel?: string;
+  topicLabel?: string;
+  messageLabel?: string;
+  submitLabel?: string;
+  successNote?: string;
+};
+
 type FormValues = {
   name: string;
   email: string;
@@ -36,7 +46,15 @@ const validate = (values: FormValues): FormErrors => {
   return errors;
 };
 
-export const ContactForm = (): React.ReactElement => {
+export const ContactForm = ({
+  supportEmail = CONTACTS.supportEmail,
+  nameLabel = "Name",
+  emailLabel = "Email",
+  topicLabel = "Topic",
+  messageLabel = "Message",
+  submitLabel = "Open email draft",
+  successNote = "Your email client should open a draft. If nothing opened, email us directly — this site does not claim a message was delivered until you send it.",
+}: ContactFormProps): React.ReactElement => {
   const [values, setValues] = useState<FormValues>({
     name: "",
     email: "",
@@ -52,11 +70,11 @@ export const ContactForm = (): React.ReactElement => {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const topicLabel =
+    const selectedTopicLabel =
       TOPICS.find((item) => item.value === values.topic)?.label || values.topic;
-    const subject = `Keepers website: ${topicLabel}`;
+    const subject = `Keepers website: ${selectedTopicLabel}`;
     const body = `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`;
-    const href = `mailto:${CONTACTS.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = href;
     setOpenedMail(true);
   };
@@ -68,7 +86,7 @@ export const ContactForm = (): React.ReactElement => {
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <div>
         <label htmlFor="contact-name" className="eyebrow">
-          Name
+          {nameLabel}
         </label>
         <input
           id="contact-name"
@@ -85,7 +103,7 @@ export const ContactForm = (): React.ReactElement => {
 
       <div>
         <label htmlFor="contact-email" className="eyebrow">
-          Email
+          {emailLabel}
         </label>
         <input
           id="contact-email"
@@ -103,7 +121,7 @@ export const ContactForm = (): React.ReactElement => {
 
       <div>
         <label htmlFor="contact-topic" className="eyebrow">
-          Topic
+          {topicLabel}
         </label>
         <select
           id="contact-topic"
@@ -121,7 +139,7 @@ export const ContactForm = (): React.ReactElement => {
 
       <div>
         <label htmlFor="contact-message" className="eyebrow">
-          Message
+          {messageLabel}
         </label>
         <textarea
           id="contact-message"
@@ -141,14 +159,12 @@ export const ContactForm = (): React.ReactElement => {
         type="submit"
         className="bg-keepers-orange px-6 py-3 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-keepers-black"
       >
-        Open email draft
+        {submitLabel}
       </button>
 
       {openedMail ? (
         <p className="text-sm text-keepers-greige">
-          Your email client should open a draft to {CONTACTS.supportEmail}. If
-          nothing opened, email us directly — this site does not claim a message
-          was delivered until you send it.
+          {successNote} {supportEmail}
         </p>
       ) : null}
     </form>

@@ -2,13 +2,13 @@ import Link from "next/link";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import MediaImage from "@/components/ui/MediaImage";
-import { homeCopy } from "@/data/site-copy";
 import {
   formatLongDate,
   getAdventureCoverSrc,
   getAdventureLocation,
 } from "@/lib/adventures";
-import type { PublicAdventure } from "@/lib/types";
+import { getWebsiteContent } from "@/lib/website-content";
+import type { PublicAdventure, WebsiteAdventuresContent, WebsitePastContent } from "@/lib/types";
 
 type PastAdventuresProps = {
   adventures: PublicAdventure[];
@@ -30,25 +30,28 @@ type ShowcaseItem = {
 const toShowcaseItem = (
   adventure: PublicAdventure,
   index: number,
+  past: WebsitePastContent,
+  adventuresCopy: WebsiteAdventuresContent,
 ): ShowcaseItem => ({
   id: adventure.id,
   title: adventure.title,
-  location: getAdventureLocation(adventure) || "Location TBA",
-  dateLabel: formatLongDate(adventure.date) || "Date TBA",
-  description:
-    adventure.description?.trim() ||
-    "A completed Keepers adventure from the published archive.",
-  coverSrc: getAdventureCoverSrc(adventure, index),
+  location: getAdventureLocation(adventure) || adventuresCopy.locationTba,
+  dateLabel: formatLongDate(adventure.date) || adventuresCopy.dateTba,
+  description: adventure.description?.trim() || past.fallbackDescription,
+  coverSrc: getAdventureCoverSrc(adventure, index, adventuresCopy.fallbackCoverUrl),
   coverAlt: adventure.title,
   href: `/adventures/${adventure.id}`,
   isPlaceholder: false,
 });
 
-export const PastAdventures = ({
+export const PastAdventures = async ({
   adventures,
   error,
-}: PastAdventuresProps): React.ReactElement => {
-  const items = adventures.map(toShowcaseItem);
+}: PastAdventuresProps): Promise<React.ReactElement> => {
+  const { past, adventures: adventuresCopy } = await getWebsiteContent();
+  const items = adventures.map((adventure, index) =>
+    toShowcaseItem(adventure, index, past, adventuresCopy),
+  );
 
   return (
     <section className="surface-light bg-keepers-warm section-band">
@@ -57,15 +60,15 @@ export const PastAdventures = ({
           <div className="max-w-3xl">
             <SectionHeading
               tone="light"
-              eyebrow="Archive"
-              title={homeCopy.pastAdventures.headline}
+              eyebrow={past.eyebrow}
+              title={past.headline}
             />
             <p
               className="mt-6 max-w-2xl text-lg leading-relaxed text-keepers-ink-soft"
               data-reveal="rise"
               style={{ ["--reveal-delay" as string]: "120ms" }}
             >
-              {homeCopy.pastAdventures.support}
+              {past.support}
             </p>
           </div>
         </div>
@@ -74,16 +77,16 @@ export const PastAdventures = ({
           <div className="mt-12">
             <EmptyState
               tone="light"
-              title={homeCopy.pastAdventures.errorTitle}
-              message={homeCopy.pastAdventures.errorMessage}
+              title={past.errorTitle}
+              message={past.errorMessage}
             />
           </div>
         ) : items.length === 0 ? (
           <div className="mt-12">
             <EmptyState
               tone="light"
-              title={homeCopy.pastAdventures.headline}
-              message={homeCopy.pastAdventures.empty}
+              title={past.headline}
+              message={past.empty}
             />
           </div>
         ) : (
@@ -142,7 +145,7 @@ export const PastAdventures = ({
                           href={item.href}
                           className="mt-6 inline-flex text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-keepers-orange"
                         >
-                          {homeCopy.pastAdventures.viewAdventure}
+                          {past.viewAdventure}
                         </Link>
                       ) : null}
                     </div>

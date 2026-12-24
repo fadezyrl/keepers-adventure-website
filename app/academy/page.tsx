@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { homeCopy } from "@/data/site-copy";
+import MediaImage from "@/components/ui/MediaImage";
 import { getPublicAcademy } from "@/lib/api";
 import { buildMetadata } from "@/lib/site";
 import { getWebsiteContent } from "@/lib/website-content";
@@ -21,34 +20,32 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AcademyPage(): Promise<React.ReactElement> {
-  const { data, error } = await getPublicAcademy();
+  const [{ data, error }, { academy }] = await Promise.all([
+    getPublicAcademy(),
+    getWebsiteContent(),
+  ]);
   const manuals = data?.items || [];
 
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad grid gap-12 pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
         <div>
-          <SectionHeading
-            eyebrow="Keepers Academy"
-            title={homeCopy.academy.headline}
-          />
+          <SectionHeading eyebrow={academy.eyebrow} title={academy.headline} />
           <p
             className="mt-8 max-w-xl text-lg leading-relaxed text-keepers-greige"
             data-reveal="rise"
             style={{ ["--reveal-delay" as string]: "120ms" }}
           >
-            {homeCopy.academy.body}
+            {academy.body}
           </p>
         </div>
         <div
           className="relative aspect-[16/10] overflow-hidden"
           data-reveal="media"
         >
-          <Image
-            src="/media/events/workshop.jpg"
-            alt="Training-focused Keepers atmosphere"
-            fill
-            className="object-cover"
+          <MediaImage
+            src={academy.pageImageUrl}
+            alt={academy.pageImageAlt}
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
         </div>
@@ -56,15 +53,9 @@ export default async function AcademyPage(): Promise<React.ReactElement> {
 
       <div className="section-pad pb-24">
         {error ? (
-          <EmptyState
-            title="Academy listing unavailable"
-            message="Published manuals will appear when the Keepers API is reachable."
-          />
+          <EmptyState title={academy.errorTitle} message={academy.errorMessage} />
         ) : manuals.length === 0 ? (
-          <EmptyState
-            title="No published manuals yet"
-            message={homeCopy.academy.empty}
-          />
+          <EmptyState title={academy.pageEmptyTitle} message={academy.empty} />
         ) : (
           <ul className="divide-y divide-[var(--keepers-line)] border-y border-[var(--keepers-line)]">
             {manuals.map((manual, index) => (
@@ -77,7 +68,7 @@ export default async function AcademyPage(): Promise<React.ReactElement> {
                 </span>
                 <div>
                   <p className="eyebrow text-keepers-sand">
-                    {manual.volumeLabel || "Manual"}
+                    {manual.volumeLabel || academy.manualFallbackLabel}
                     {manual.lessonCount != null
                       ? ` · ${manual.lessonCount} lessons`
                       : ""}
@@ -95,7 +86,7 @@ export default async function AcademyPage(): Promise<React.ReactElement> {
                   ) : null}
                 </div>
                 <p className="text-sm text-keepers-stone md:text-right">
-                  Lessons & certificates in the Keepers App
+                  {academy.lessonsNote}
                 </p>
               </li>
             ))}

@@ -21,7 +21,7 @@ export default async function AboutPage(): Promise<React.ReactElement> {
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-16">
-        <SectionHeading eyebrow="About Keepers" title={about.title} />
+        <SectionHeading eyebrow={about.eyebrow} title={about.title} />
         <p
           className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige"
           data-reveal="rise"
@@ -44,13 +44,13 @@ export default async function AboutPage(): Promise<React.ReactElement> {
 
       <div className="section-pad grid gap-12 py-20 md:grid-cols-2">
         <div data-reveal="rise">
-          <p className="eyebrow mb-4">Philosophy</p>
+          <p className="eyebrow mb-4">{about.philosophyLabel}</p>
           <p className="font-display text-3xl leading-snug text-keepers-ivory md:text-4xl">
             {about.philosophy}
           </p>
         </div>
         <div data-reveal="rise" style={{ ["--reveal-delay" as string]: "120ms" }}>
-          <p className="eyebrow mb-4">Region</p>
+          <p className="eyebrow mb-4">{about.regionLabel}</p>
           <p className="text-lg leading-relaxed text-keepers-greige">
             {about.region}
           </p>

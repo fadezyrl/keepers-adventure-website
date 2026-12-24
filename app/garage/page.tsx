@@ -23,7 +23,7 @@ export default async function GaragePage(): Promise<React.ReactElement> {
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-12">
-        <SectionHeading eyebrow="Garage" title={garage.headline} />
+        <SectionHeading eyebrow={garage.pageEyebrow} title={garage.headline} />
         <p
           className="mt-8 max-w-2xl text-lg leading-relaxed text-keepers-greige"
           data-reveal="rise"
@@ -46,7 +46,7 @@ export default async function GaragePage(): Promise<React.ReactElement> {
       <div className="section-pad grid gap-10 py-20 md:grid-cols-2">
         <div>
           <h2 className="font-display text-4xl text-keepers-ivory">
-            Digital garage profiles
+            {garage.pageHeading}
           </h2>
           <p className="mt-4 leading-relaxed text-keepers-greige">
             {garage.pageBody}
@@ -55,7 +55,7 @@ export default async function GaragePage(): Promise<React.ReactElement> {
         <div className="relative aspect-[4/3] overflow-hidden">
           <MediaImage
             src={garage.secondaryImageUrl}
-            alt="Keepers branding on expedition vehicle"
+            alt={garage.secondaryImageAlt}
             sizes="(max-width: 768px) 100vw, 45vw"
           />
         </div>

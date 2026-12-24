@@ -6,7 +6,6 @@ import { PastAdventures } from "@/components/home/PastAdventures";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import MediaImage from "@/components/ui/MediaImage";
-import { homeCopy } from "@/data/site-copy";
 import {
   formatDifficulty,
   formatLongDate,
@@ -41,7 +40,8 @@ export default async function AdventuresPage({
   searchParams,
 }: PageProps): Promise<React.ReactElement> {
   const { q, difficulty } = await searchParams;
-  const [upcomingRes, pastRes] = await Promise.all([
+  const [{ adventures: copy }, upcomingRes, pastRes] = await Promise.all([
+    getWebsiteContent(),
     getPublicAdventures({
       q,
       difficulty,
@@ -62,37 +62,31 @@ export default async function AdventuresPage({
   return (
     <div className="pt-28 md:pt-32">
       <div className="section-pad pb-10">
-        <SectionHeading
-          eyebrow="Discover"
-          title={homeCopy.adventures.headline}
-        />
+        <SectionHeading eyebrow={copy.pageEyebrow} title={copy.headline} />
         <p
           className="mt-6 max-w-2xl text-keepers-greige"
           data-reveal="rise"
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
-          {homeCopy.adventures.support} Registration is completed by approved
-          members in the Keepers App.
+          {copy.support} {copy.pageNote}
         </p>
         <Suspense fallback={null}>
-          <AdventureFilters />
+          <AdventureFilters
+            searchPlaceholder={copy.searchPlaceholder}
+            filterLabel={copy.filterLabel}
+            searchingLabel={copy.searchingLabel}
+            allDifficultiesLabel={copy.allDifficultiesLabel}
+          />
         </Suspense>
       </div>
 
       <div className="section-pad pb-16">
         {upcomingRes.error ? (
-          <EmptyState
-            title={homeCopy.adventures.errorTitle}
-            message={homeCopy.adventures.errorMessage}
-          />
+          <EmptyState title={copy.errorTitle} message={copy.errorMessage} />
         ) : items.length === 0 ? (
           <EmptyState
-            title="No matching adventures"
-            message={
-              q || difficulty
-                ? "No published upcoming adventures match your filters right now."
-                : homeCopy.adventures.empty
-            }
+            title={q || difficulty ? copy.emptyFilterTitle : copy.emptyTitle}
+            message={q || difficulty ? copy.emptyFilterMessage : copy.empty}
           />
         ) : (
           <div className="upcoming-showcase">
@@ -105,7 +99,7 @@ export default async function AdventuresPage({
               >
                 <div className="upcoming-card-media relative min-h-[220px]">
                   <MediaImage
-                    src={getAdventureCoverSrc(trip, index)}
+                    src={getAdventureCoverSrc(trip, index, copy.fallbackCoverUrl)}
                     alt={trip.title}
                     sizes="(max-width: 900px) 100vw, 42vw"
                     className="transition duration-700 group-hover:scale-[1.03]"
@@ -114,7 +108,7 @@ export default async function AdventuresPage({
                 <div className="flex flex-col justify-between p-6 md:p-8">
                   <div>
                     <p className="eyebrow text-keepers-sand">
-                      {formatLongDate(trip.date) || "Date TBA"}
+                      {formatLongDate(trip.date) || copy.dateTba}
                       {formatTime(trip.time) ? ` · ${formatTime(trip.time)}` : ""}
                       {formatDifficulty(trip.difficulty)
                         ? ` · ${formatDifficulty(trip.difficulty)}`
@@ -124,7 +118,7 @@ export default async function AdventuresPage({
                       {trip.title}
                     </h2>
                     <p className="mt-2 text-keepers-greige">
-                      {getAdventureLocation(trip) || "Location TBA"}
+                      {getAdventureLocation(trip) || copy.locationTba}
                     </p>
                     {trip.description ? (
                       <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-keepers-stone">
@@ -135,23 +129,23 @@ export default async function AdventuresPage({
                   <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-xs uppercase tracking-[0.12em] text-keepers-greige">
                       {trip.registrationAvailability === "open"
-                        ? "Registration open"
+                        ? copy.registrationOpen
                         : trip.registrationAvailability === "full"
-                          ? "Full"
-                          : "Unavailable"}
+                          ? copy.registrationFull
+                          : copy.registrationUnavailable}
                     </span>
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                       <Link
                         href={`/adventures/${trip.id}`}
                         className="text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-keepers-greige hover:text-keepers-ivory"
                       >
-                        {homeCopy.adventures.viewAdventure}
+                        {copy.viewAdventure}
                       </Link>
                       <Link
                         href={`/join/${trip.id}`}
                         className="inline-flex items-center justify-center bg-keepers-orange px-5 py-3 text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-keepers-black"
                       >
-                        {homeCopy.adventures.joinAdventure}
+                        {copy.joinAdventure}
                       </Link>
                     </div>
                   </div>

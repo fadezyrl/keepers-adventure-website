@@ -4,11 +4,6 @@ import type { LegalSection, LegalSlug } from "@/lib/legal";
 const EMAIL_SPLIT = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
 const EMAIL_MATCH = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-const LEGAL_NAV: { slug: LegalSlug; href: string; label: string }[] = [
-  { slug: "terms", href: "/terms", label: "Terms & Conditions" },
-  { slug: "privacy", href: "/privacy", label: "Privacy Policy" },
-];
-
 const renderLinkedText = (text: string): React.ReactNode[] => {
   const parts = text.split(EMAIL_SPLIT);
   return parts.map((part, index) => {
@@ -51,6 +46,12 @@ type LegalDocumentProps = {
   sections: LegalSection[];
   contactLabel: string;
   contactEmail: string;
+  eyebrow?: string;
+  lastUpdatedLabel?: string;
+  onThisPageLabel?: string;
+  privacyLabel?: string;
+  termsLabel?: string;
+  unavailableMessage?: string;
 };
 
 export const LegalDocument = ({
@@ -60,19 +61,33 @@ export const LegalDocument = ({
   sections,
   contactLabel,
   contactEmail,
-}: LegalDocumentProps): React.ReactElement => (
+  eyebrow = "Legal",
+  lastUpdatedLabel = "Last updated",
+  onThisPageLabel = "On this page",
+  privacyLabel = "Privacy Policy",
+  termsLabel = "Terms & Conditions",
+  unavailableMessage = "This legal document is temporarily unavailable. Please contact",
+}: LegalDocumentProps): React.ReactElement => {
+  const nav = [
+    { slug: "terms" as const, href: "/terms", label: termsLabel },
+    { slug: "privacy" as const, href: "/privacy", label: privacyLabel },
+  ];
+
+  return (
   <article className="section-pad mx-auto max-w-3xl py-28 md:py-32">
     <header data-reveal="rise">
-      <p className="eyebrow">Legal</p>
+      <p className="eyebrow">{eyebrow}</p>
       <h1 className="mt-4 font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] text-keepers-ivory">
         {title}
       </h1>
       {updated ? (
-        <p className="mt-4 text-sm text-keepers-stone">Last updated: {updated}</p>
+        <p className="mt-4 text-sm text-keepers-stone">
+          {lastUpdatedLabel}: {updated}
+        </p>
       ) : null}
 
       <nav aria-label="Legal documents" className="mt-8 flex flex-wrap gap-3">
-        {LEGAL_NAV.map((item) => {
+        {nav.map((item) => {
           const current = item.slug === slug;
           return (
             <Link
@@ -100,7 +115,7 @@ export const LegalDocument = ({
           data-reveal="rise"
           style={{ ["--reveal-delay" as string]: "80ms" }}
         >
-          <p className="eyebrow mb-4">On this page</p>
+          <p className="eyebrow mb-4">{onThisPageLabel}</p>
           <ol className="space-y-2">
             {sections.map((section, index) => (
               <li key={section.id}>
@@ -136,7 +151,7 @@ export const LegalDocument = ({
       </>
     ) : (
       <p className="mt-12 text-keepers-greige">
-        This legal document is temporarily unavailable. Please contact{" "}
+        {unavailableMessage}{" "}
         <a
           href={`mailto:${contactEmail}`}
           className="text-keepers-ivory underline underline-offset-4"
@@ -157,4 +172,5 @@ export const LegalDocument = ({
       </a>
     </p>
   </article>
-);
+  );
+};

@@ -11,7 +11,7 @@ export const Philosophy = async (): Promise<React.ReactElement> => {
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <SectionHeading
             tone="light"
-            eyebrow="Philosophy"
+            eyebrow={philosophy.eyebrow}
             title={philosophy.headline}
           />
         </div>
